@@ -8,7 +8,6 @@ OpenUp was built at hackaTUM 2026 in Munich for the Avelios challenge "Virtual I
 
 - Median response time: about 1 second from end of speech to first audio (MacBook Pro M5 Pro, local voices)
 - 81 clinical facts in five cases, 25 of them gated by trust
-- 92 of 100 scripted test turns answered without a language model call (hybrid mode)
 - 77 automated tests
 - Stack: Python asyncio, WebSocket, Silero VAD, faster-whisper, Ollama (Gemma 3 4B) or OpenAI, Piper or ElevenLabs, three.js
 
