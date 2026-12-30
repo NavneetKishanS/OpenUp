@@ -1,14 +1,14 @@
 # OpenUp: deliverables check against the Avelios brief
 
-Updated 29 November 2026.
+Updated 30 December 2026.
 
 **What this describes:** the combined app (3D patient page plus the local voice engine).
 
-**Evidence:** 75 automated tests; a scripted consultation with the language model (14 turns each, Klaus and Ingrid); a synthetic-speech run of the real-time loop; browser checks against a silent stand-in engine; and spoken sessions on a MacBook (the longest checked: 17 turns, built-in mic and speakers).
+**Evidence:** 77 automated tests; a scripted consultation with the language model (14 turns each, Klaus and Ingrid); a synthetic-speech run of the real-time loop; browser checks against a silent stand-in engine; and spoken sessions on a MacBook (the longest checked: 17 turns, built-in mic and speakers).
 
 ## Short answer
 
-All must-haves are now built and run on a real machine. **Still missing: the demo recording.** Speech recognition in a noisy room is the biggest risk. Three of the four nice-to-haves are in place; the teacher tool is not.
+All must-haves are now built and run on a real machine. **Still missing: the demo recording.** Speech recognition in a noisy room is the biggest risk. All four nice-to-haves are in place, the teacher tool in a basic form.
 
 ## Must have
 
@@ -26,7 +26,7 @@ All must-haves are now built and run on a real machine. **Still missing: the dem
 |---|---|---|
 | Structured history extraction | **Met (rule-based)** | Debrief lists what was established, by section, with the patient's words; copy as JSON. It follows the engine's fact tracking, not a trained model |
 | Feedback after the talk | **Met (rule-based)** | Mark sheet with evidence, red flags, trust, notes against the truth |
-| Teacher tool to create patients | **Not met** | |
+| Teacher tool to create patients | **Met (basic)** | Form in the browser; saved locally, no sharing or export. Checked in a browser from creation to debrief |
 | Avatar or facial expressions | **Met** | 3D face with expressions, gaze, gestures, estimated lip timing; 2D fallback |
 
 ## Judging criteria
@@ -57,6 +57,10 @@ All must-haves are now built and run on a real machine. **Still missing: the dem
 - **Optional OpenAI replies and ElevenLabs voices** with spending limits and local fallback. Both keys checked with small real requests; not yet tried in a spoken session.
 - **Grounding check:** unanswerable medical questions get a fixed reply, and model sentences with medical details outside the case are not spoken.
 
+- **Manner:** patients notice an angry-sounding, raised or rushed voice, rude words, frowning and looking away, react aloud, and it appears in the debrief. Tested with synthetic voices and a stand-in engine, not with real speakers.
+- **Interrupting** with Space, or by voice with a headset; expressive voices that follow the conversation.
+- **Fixed:** the 3D patient could appear without a head, because it was prepared while its screen was hidden.
+
 ## Known problems
 
 - Open speakers: voice interruption turns itself off so the patient cannot hear itself (only when the device name contains "speaker"). Use a headset to interrupt.
@@ -67,7 +71,7 @@ All must-haves are now built and run on a real machine. **Still missing: the dem
 - Coaching, the 3D face and the font load from the internet.
 - A consultation longer than a few minutes has not been tried by voice.
 - `voice/cases.json` (terminal default) differs from the page's cases, which are exported to `voice/page_cases.json`.
-- The Synthea record shown for a case is an illustrative sample. `voice/README.md` cites `docs/datasets.md`, which is not in the repo.
+- The Synthea record shown for a case is an illustrative sample.
 - The 3D avatars are noted in the code as free for **non-commercial** use only and load from the internet.
 
 ## How to run (macOS)

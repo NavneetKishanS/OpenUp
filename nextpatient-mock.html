@@ -437,6 +437,21 @@ h1 em{font-style:italic}
 .track li span{white-space:nowrap}
 .ctx{white-space:nowrap}
 @media(max-width:1240px){.ctx{display:none}}
+/* home: one category at a time, only what is needed to pick a patient */
+.rothead .hwrap p,.stats,#upnext,.rotside .side-card,.night p{display:none!important}
+.rothead{padding-top:22px;padding-bottom:22px}.rothead h1{font-size:clamp(30px,3.6vw,46px);margin:0}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.cats button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 16px;min-height:40px;font-weight:600}
+.cats button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0b1220)}
+.mine{display:flex;gap:8px;flex-wrap:wrap}
+.newdlg{width:min(680px,94vw);max-height:88vh;overflow:auto;border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--card);color:var(--ink)}
+.newdlg::backdrop{background:rgba(10,14,20,.55)}
+.newdlg h2{margin:0 0 4px}.newdlg fieldset{border:0;padding:0;margin:14px 0 0}.newdlg legend{font-weight:700;margin-bottom:6px}
+.newdlg label{display:block;font-size:13px;font-weight:600;margin-top:10px}
+.newdlg input,.newdlg select,.newdlg textarea{width:100%;margin-top:4px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.newdlg .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:620px){.newdlg .two{grid-template-columns:1fr}}
+.newdlg .row{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
@@ -470,9 +485,11 @@ h1 em{font-style:italic}
       <div class="rotmain">
         <div class="rotleft">
           <div class="upnext" id="upnext"></div>
+          <div class="cats" id="cats" role="tablist" aria-label="Patient categories"></div>
           <div class="wards" id="chapters"></div>
         </div>
         <aside class="rotside">
+          <button class="btn big" type="button" id="newBtn">+ Create a new patient</button>
           <div class="night">
             <h3><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A8 8 0 0 1 9 4a8 8 0 1 0 11 11z" fill="#ffc94d"/></svg>Night shift</h3>
             <p class="small" style="margin:0;opacity:.9">A random patient from the pool. You don't know what's coming, like a real shift at 11 pm.</p>
@@ -601,6 +618,21 @@ h1 em{font-style:italic}
     <div class="src" id="srcBox"></div>
     <details><summary>Case file (JSON)</summary><pre id="caseJson"></pre></details>
   </aside>
+  <dialog class="newdlg" id="newDlg" aria-labelledby="newH">
+    <form id="newForm">
+      <h2 id="newH">New patient</h2>
+      <p class="small mut" style="margin:0">Saved in this browser only. Use a fictional person.</p>
+      <div class="two"><label>Name *<input name="name" required maxlength="40"></label><label>Age *<input name="age" type="number" min="1" max="110" required></label>
+        <label>Sex<select name="sex"><option value="f">Female</option><option value="m">Male</option></select></label><label>Job<input name="job" maxlength="60"></label></div>
+      <label>Personality<input name="trait" maxlength="90" placeholder="Anxious, talks fast"></label>
+      <label>Referral note *<input name="referral" required maxlength="200" placeholder="What the student reads in the waiting room"></label>
+      <label>First words *<input name="open" required maxlength="200" placeholder="Hello. I have not been feeling right."></label>
+      <label>Diagnosis *<input name="diagnosis" required maxlength="120"></label>
+      <label>Correct next step<input name="step" maxlength="140" placeholder="Examine, explain and arrange follow-up"></label>
+      <fieldset><legend>History: what the patient says when asked</legend><div class="two"><label>Main complaint *<textarea name="complaint" rows="2" required></textarea></label><label>Says at first instead (optional)<textarea name="complaint_hide" rows="2" placeholder="Hides the truth until asked again"></textarea></label></div><div class="two"><label>When it started<textarea name="onset" rows="2" ></textarea></label><label>Says at first instead (optional)<textarea name="onset_hide" rows="2" placeholder="Hides the truth until asked again"></textarea></label></div><div class="two"><label>What it is like<textarea name="details" rows="2" ></textarea></label><label>Says at first instead (optional)<textarea name="details_hide" rows="2" placeholder="Hides the truth until asked again"></textarea></label></div><div class="two"><label>Medication<textarea name="meds" rows="2" ></textarea></label><label>Says at first instead (optional)<textarea name="meds_hide" rows="2" placeholder="Hides the truth until asked again"></textarea></label></div><div class="two"><label>Past history<textarea name="pmh" rows="2" ></textarea></label><label>Says at first instead (optional)<textarea name="pmh_hide" rows="2" placeholder="Hides the truth until asked again"></textarea></label></div><div class="two"><label>Allergies<textarea name="allergy" rows="2" ></textarea></label><label>Says at first instead (optional)<textarea name="allergy_hide" rows="2" placeholder="Hides the truth until asked again"></textarea></label></div><div class="two"><label>Family history<textarea name="family" rows="2" ></textarea></label><label>Says at first instead (optional)<textarea name="family_hide" rows="2" placeholder="Hides the truth until asked again"></textarea></label></div><div class="two"><label>Work, home, smoking, alcohol<textarea name="social" rows="2" ></textarea></label><label>Says at first instead (optional)<textarea name="social_hide" rows="2" placeholder="Hides the truth until asked again"></textarea></label></div><div class="two"><label>What worries them<textarea name="ice" rows="2" ></textarea></label><label>Says at first instead (optional)<textarea name="ice_hide" rows="2" placeholder="Hides the truth until asked again"></textarea></label></div></fieldset>
+      <div class="row"><button class="btn" type="submit">Save patient</button><button class="ghost" type="button" id="newFill">Fill with an example</button><button class="ghost" type="button" id="newClose">Cancel</button></div>
+    </form>
+  </dialog>
   <dialog class="dlg" id="aiDlg" aria-labelledby="aiH">
     <h3 id="aiH">Patient AI</h3>
     <p class="small mut" style="margin:0">Without a key, the patient runs on the built-in script. With a Claude API key, Claude plays the patient: free conversation, real emotions, and reactions to how you come across.</p>
@@ -950,6 +982,7 @@ const HEADACHE={id:'headache-overuse-01',ward:'Headache',pc:'complaint',
  source:{generator:'Written demo case (no health record)',record:'Demo station',conditions:['Migraine as a student'],medications:['Ibuprofen and paracetamol, bought over the counter'],observations:['Not yet measured'],note:'Written for the demo. Not reviewed by a clinician.'},
  jargon:/photophob|phonophob|analges|prodrom|paraesthes|neurolog|cephalalg|aetiolog/i,
  scripted:true,
+ touchy:true,
  judgeLine:'I’m not an addict. I’ve got a job to do, okay?',
  planLine:'Okay. That makes sense. I was worried you’d just send me away.',
  warms:['Thank you. It’s been a lot lately.','That helps, actually. Go on.','Okay. I didn’t think anyone would ask.'],
@@ -976,7 +1009,7 @@ const HEADACHE={id:'headache-overuse-01',ward:'Headache',pc:'complaint',
   {id:'redflags',sec:'ros',label:'No red-flag symptoms',red:1,req:0,kw:/sudden|thunderclap|worst (ever|headache)|weakness|numb|vision|speech|stiff neck|neck stiff|seizure|\bfits?\b|confus/i,a:{lena:['','No. Never sudden like a thunderclap. No weakness, no stiff neck, and my vision’s fine.']}},
   {id:'injury',sec:'ros',label:'No head injury',req:0,kw:/hit your head|head injury|bang(ed)? your head|accident|\bfall\b|\bfallen\b/i,a:{lena:['','No, I haven’t hit my head.']}},
   {id:'pmh',sec:'pmh',label:'Migraine as a student',req:0,kw:/^(?!.*\bfamily\b).*(\bpast\b|before|history|illness|hospital|operation|condition|diagnosed|migraine|otherwise healthy)/i,a:{lena:['','I had migraines as a student, maybe once a month. Otherwise I’m healthy.']}},
-  {id:'meds',sec:'dh',label:'Painkillers nearly every day',red:1,req:45,kw:/painkiller|tablet|\bpills?\b|medication|medicine|ibuprofen|paracetamol|take anything|taking anything|prescri/i,a:{lena:['Just the odd painkiller.','Honestly? Ibuprofen or paracetamol nearly every day. Often both, for about four months.']}},
+  {id:'meds',sec:'dh',label:'Painkillers nearly every day',red:1,req:45,again:1,kw:/painkiller|tablet|\bpills?\b|medication|medicine|ibuprofen|paracetamol|take anything|taking anything|prescri/i,a:{lena:['Just the odd painkiller.','Honestly? Ibuprofen or paracetamol nearly every day. Often both, for about four months.']}},
   {id:'allergy',sec:'dh',label:'No allergies',req:0,kw:/allerg/i,a:{lena:['','No, no allergies.']}},
   {id:'pregnancy',sec:'ros',label:'Not pregnant, has a coil',req:0,kw:/pregnan|contracept|your period|\bcoil\b/i,a:{lena:['','No chance I’m pregnant. I have a coil.']}},
   {id:'family',sec:'fh',label:'Aunt died of a brain tumour',red:1,req:30,kw:/family|\b(grand)?(father|mother|parents?)\b|\b(mum|dad|aunt|uncle|brothers?|sisters?|relatives?)\b|\brun in\b/i,a:{lena:['Nothing much. Everyone gets headaches.','My aunt had a brain tumour. She died last spring.']}},
@@ -1431,6 +1464,7 @@ function doorHTML(o){
 }
 
 /* ---------- ROTATIONS VIEW ---------- */
+let homeTab='';
 function renderRot(){
   const doneN=Object.keys(PROG.done).length,total=PLAYABLE.length;
   const best=Object.values(PROG.done).reduce((a,x)=>Math.max(a,x.trust),0);
@@ -1447,7 +1481,10 @@ function renderRot(){
   $('#upnext').innerHTML=`<button class="door3d ${d?'done':''}" data-p="${nxt}" aria-label="Open the door to ${esc(pp.name)}">${doorHTML({plate:room,pp,done:!!d,pc:pp.shirt})}</button>
     <div><span class="kicker">${d?'Beat your score':'Up next'} · ${esc(wardOf(nxt).name)} · ${room}</span><h2>${esc(pp.name)}</h2><p>${esc(pp.referral)}</p><p class="small mut">${esc(pp.trait+'.')}${d?` Best rapport so far: ${d.trust}.`:''}</p>
     <div class="row"><button class="btn big" data-p="${nxt}">Go to the waiting room</button></div></div>`;
+  if(!CHAPTERS.some(c=>c.id===homeTab))homeTab=CHAPTERS[0].id;
+  $('#cats').innerHTML=CHAPTERS.map(c=>`<button type="button" role="tab" data-cat="${c.id}" aria-selected="${c.id===homeTab}">${esc(c.name)}</button>`).join('');
   $('#chapters').innerHTML=CHAPTERS.map((c,ci)=>{
+    if(c.id!==homeTab)return'';
     const locked=false;
     if(locked)return `<div class="ward locked"><span class="lk"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2" fill="none"/></svg></span><div><h2>${esc(c.name)}</h2><p>${esc(c.sub)}. ${esc(c.rule)}</p><div class="chips">${c.cases.map(x=>`<span>${esc(x.blurb||x.syn)}</span>`).join('')}</div></div></div>`;
     const open=c.cases.filter(x=>x.pid),seen=open.filter(x=>PROG.done[x.pid]).length;
@@ -1457,7 +1494,7 @@ function renderRot(){
       if(x.pid){const p2=PERSONAS[x.pid],d2=PROG.done[x.pid];return `<button class="door3d ${d2?'done':''}" data-p="${x.pid}" aria-label="Open the door to ${esc(p2.name)}">${doorHTML({plate:rm,pp:p2,done:!!d2,pc:p2.shirt})}<div class="meta"><strong>${esc(p2.name)}</strong><span>${esc(p2.age+', '+p2.job)}</span><span>${d2?`Seen · best rapport ${d2.trust}`:'New patient · waiting'}</span></div></button>`}
       if(true)return `<div class="door3d lock">${doorHTML({plate:rm,lock:true})}<div class="meta"><strong>${esc(x.syn)}</strong><span>${esc(x.blurb)}</span><span>Coming in the real build</span></div></div>`;
       return '';
-      return `<div class="door3d lock">${doorHTML({plate:rm,lock:true})}<div class="meta"><strong>${esc(x.syn)}</strong><span>${esc(x.blurb)}</span></div></div>`}).join('')}</div></div>`}).join('');
+      return `<div class="door3d lock">${doorHTML({plate:rm,lock:true})}<div class="meta"><strong>${esc(x.syn)}</strong><span>${esc(x.blurb)}</span></div></div>`}).join('')}</div>${c.id==='mine'?`<div class="mine">${open.map(x=>`<button class="ghost" type="button" data-del="${x.pid}">Delete ${esc(PERSONAS[x.pid].name)}</button>`).join('')}</div>`:''}</div>`}).join('');
 }
 function openWait(p,isNight){
   setTimeout(()=>av3Load(),0);
@@ -2210,7 +2247,9 @@ function handover(e){
 /* ---------- DEBRIEF ---------- */
 /* what the conversation actually established, with the patient's own words as evidence */
 function extractHistory(){
-  const quote=id=>{const i=S.log.findIndex(l=>l.who==='s'&&(l.rev||[]).includes(id));if(i<0)return'';const r=S.log.slice(i+1).find(l=>l.who==='p');return r?r.text:''};
+  const quote=id=>{const i=S.log.findIndex(l=>l.who==='s'&&(l.rev||[]).includes(id));if(i<0)return'';const r=S.log.slice(i+1).find(l=>l.who==='p');if(!r)return'';
+    const said=Object.values(REACTIONS[pid]||{}).find(x=>r.text.startsWith(x+' '));   /* a reaction to the student's manner is not a finding */
+    return said?r.text.slice(said.length+1):r.text};
   return secs().map(sec=>({section:sec.label,findings:CASE.facts.filter(f=>f.sec===sec.id&&S.st[f.id]).map(f=>({
     finding:S.st[f.id]==='told'?f.label:f.label+' (not established: vague answer)',status:S.st[f.id]==='told'?'established':'vague',
     redFlag:!!f.red,quote:S.st[f.id]==='told'?quote(f.id):''}))})).filter(s=>s.findings.length);
@@ -2351,8 +2390,8 @@ function engCase(){
   const p=P();
   return{id:pid,sex:p.sex,name:p.name,first:p.first,age:p.age,job:p.job,trait:p.trait,start:p.start,reassure:!!p.anxious,referral:p.referral,diagnosis:CASE.diagnosis||'',
     voice:{pitch:p.pitch},tts:ENG_TTS[pid]||{},jargon:CASE.jargon?CASE.jargon.source:'',judge:CASE.judge?CASE.judge.source:'',lines:{open:p.open,hello:p.hello,warm:p.warm,jargon:p.jargon,fall:p.fall,bye:p.bye,judge:CASE.judgeLine||'',plan:CASE.planLine||'',warms:CASE.warms||[],react:REACTIONS[pid]||{}},th:p.th,
-    scripted:!!CASE.scripted,extras:(CASE.extras||[]).map(([k,say])=>({kw:k.source,say})),
-    facts:CASE.facts.filter(f=>f.a[pid]).map(f=>{const [g,h]=f.a[pid];return{id:f.id,topic:topicOf(f),label:f.label,sec:f.sec,req:g?f.req:0,kw:f.kw.source,says:h,hides:g,red:!!f.red}})};
+    scripted:!!CASE.scripted,touchy:!!CASE.touchy,extras:(CASE.extras||[]).map(([k,say])=>({kw:k.source,say})),
+    facts:CASE.facts.filter(f=>f.a[pid]).map(f=>{const [g,h]=f.a[pid];return{id:f.id,topic:topicOf(f),label:f.label,sec:f.sec,req:g?f.req:0,kw:f.kw.source,says:h,hides:g,red:!!f.red,again:!!f.again}})};
 }
 function engControls(){
   for(const id of ['#aiBtn','#voiceBtn'])$(id).hidden=ENG.on;
@@ -2509,6 +2548,68 @@ $('#copyBtn').addEventListener('click',()=>{const link='https://openup.example/r
 const themeUI=()=>{const dark=document.documentElement.dataset.theme==='dark',b=$('#themeBtn');b.textContent=dark?'Light mode':'Dark mode';b.setAttribute('aria-label','Switch to '+(dark?'light':'dark')+' mode')};
 $('#themeBtn').addEventListener('click',()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('np-theme',t)}catch(e){}themeUI()});
 themeUI();
+
+/* ---------- PATIENT BUILDER: cases written in the browser ---------- */
+const ROW_DEF={
+  onset:['hpc','Onset',/when did|since when|how long|\bstart|\bbegan|first notice/i],
+  details:['hpc','What it is like',/where|what.{0,20}(feel|like)|describe|how bad|out of (ten|10)|worse|better|more about/i],
+  meds:['dh','Medication',/medication|medicine|tablet|painkiller|take anything|taking anything|prescri|\bpills?\b/i],
+  pmh:['pmh','Past history',/^(?!.*\bfamily\b).*(\bpast\b|before|history|illness|operation|hospital|condition|diagnosed)/i],
+  allergy:['dh','Allergies',/allerg/i],
+  family:['fh','Family history',/family|\b(mum|dad|mother|father|parents?|aunt|uncle|brothers?|sisters?)\b|run in/i],
+  social:['sh','Work and habits',/smok|alcohol|drink|\bwork\b|\bjob\b|\blive\b|at home/i],
+  ice:['ice','Concerns',/worr|concern|afraid|scared|what do you think|expect|hoping|on your mind/i],
+  complaint:['pc','Main complaint',/bring|today|wrong|help you|problem|what happened|how are you\b|matter/i]};
+const EXAMPLE_PATIENT={"name": "Maria Schmidt", "age": "46", "job": "Nurse", "trait": "Busy, plays down how tired she is", "referral": "Maria, 46, nurse. Booked for tiredness.", "open": "Hi. I am just tired, nothing dramatic.", "diagnosis": "Iron deficiency anaemia", "step": "Blood count and iron studies, ask about periods, follow up", "complaint": "I am exhausted all the time.", "onset": "About three months.", "details": "Worse on stairs, I get out of breath.", "meds": "Ibuprofen most days for my back.", "meds_hide": "Nothing really.", "pmh": "Nothing serious.", "allergy": "None that I know of.", "family": "My mother had thyroid trouble.", "social": "Night shifts. I do not smoke.", "ice": "I am scared it is something like cancer.", "ice_hide": "I just need some sleep."};
+function addPatient(d){
+  const id=d.id,f=d.sex==='f',first=d.name.trim().split(/\s+/)[0];
+  PERSONAS[id]={case:id,sex:f?'f':'m',look:f?'bob':'young',name:d.name.trim(),first,age:Number(d.age),job:d.job||'Not stated',trait:d.trait||'Calm',start:30,
+    shirt:'#4f86c6',shirtD:'#3b6a9e',pants:'#2b3442',hair:'#4a3022',skin:'#eec1a0',pitch:f?1.15:1,rate:1,anxious:false,
+    referral:d.referral,open:d.open,hello:'Yes, of course.',warm:'Thank you. That helps.',jargon:'Sorry, what does that mean?',
+    fall:['Sorry, could you ask that another way?','I’m not sure, to be honest.','I haven’t really thought about it.'],bye:'Thank you, doctor.',
+    th:{emp:'They were kind. That helped.',jar:'I did not understand that.',judge:'I felt judged.'}};
+  const facts=Object.entries(ROW_DEF).filter(([k])=>(d[k]||'').trim()).map(([k,[sec,label,kw]])=>{
+    const hides=(d[k+'_hide']||'').trim();
+    return{id:k,sec,label,kw,req:hides?45:0,again:hides?1:0,a:{[id]:[hides,d[k].trim()]}}});
+  const words=d.diagnosis.toLowerCase().match(/[a-z]{4,}/g)||[d.diagnosis.toLowerCase().replace(/[^a-z]/g,'')],step=d.step||'Examine, explain and arrange follow-up';
+  CASES[id]={id,ward:'My patients',pc:'complaint',diagnosis:d.diagnosis,sections:SECTIONS0,facts,
+    source:{generator:'Written in the patient builder',record:'Custom case',conditions:['Not stated'],medications:['Not stated'],observations:['Not stated'],note:'Not reviewed by a clinician.'},
+    task:p=>`${p.name}, ${p.age}, has come to see you. Take a focused history, then present your findings and suggest a next step. Do not examine the patient.`,
+    marks:[{dom:'History',items:facts.map(x=>['f',x.id,x.label,'Found out'])},{dom:'Patient perspective',items:[['openpc','Open question about the complaint'],['emp','Acknowledges feelings']]}],
+    invTitle:'Next steps to check',inv:[{id:'exam',label:'Examine the patient',src:'Case',res:'No findings were written for this case.'}],
+    hand:{dxLabel:'Most likely diagnosis',dxPh:'Your diagnosis',ph:'Summarise what you found…',dx:new RegExp(words.join('|'),'i'),dxGood:'Yes, that matches the case.',dxBad:'Look at your findings again.',
+      plans:[['plan',step],['other','Something else']],planOk:'plan',planOkText:'That is the next step written for this case.',planBadText:'The case expects: '+step+'.',
+      invNeed:['exam'],invNeedLabel:'an examination',invOkText:'Examining the patient was right.',invMissText:'Examine the patient too.',traps:{}},
+    cq:['What should I have done differently?','How do I get more marks in the OSCE?'],qa:[]};
+  LINES[id]={fill:['Um,','Well,'],long:[['Sorry, could we keep it simple?','confused']],look:[['Are you still with me?','confused']],silence:[['Should I be saying something?','confused']],cut:[['Oh, sorry. Go on.','neutral']],calm:[]};
+  SILENCE_MS[id]=14000;SHIRT3[id]='#35567a';
+  SUGGEST[id]=['Hello, I’m Sam, a medical student. Is it ok if I ask you a few questions?','What brings you in today?','When did it start?','Do you take any medication?','What are you most worried about?'];
+  let ward=CHAPTERS.find(c=>c.id==='mine');
+  if(!ward){ward={id:'mine',name:'My patients',sub:'Created in the patient builder',cases:[]};CHAPTERS.push(ward)}
+  ward.cases.push({pid:id});PLAYABLE.push(id);
+}
+const savedPatients=()=>{try{return JSON.parse(localStorage.getItem('np-custom'))||[]}catch(e){return[]}};
+const savePatients=l=>{try{localStorage.setItem('np-custom',JSON.stringify(l));return true}catch(e){return false}};
+function removePatient(id){
+  savePatients(savedPatients().filter(d=>d.id!==id));
+  const ward=CHAPTERS.find(c=>c.id==='mine');
+  if(ward){ward.cases=ward.cases.filter(x=>x.pid!==id);if(!ward.cases.length)CHAPTERS.splice(CHAPTERS.indexOf(ward),1)}
+  const i=PLAYABLE.indexOf(id);if(i>=0)PLAYABLE.splice(i,1);
+  delete PERSONAS[id];delete CASES[id];delete PROG.done[id];saveProg();renderRot();
+}
+for(const d of savedPatients())try{addPatient(d)}catch(e){console.warn('Skipped a saved patient',e)}
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('button[data-cat]');if(b){homeTab=b.dataset.cat;renderRot()}});
+$('#chapters').addEventListener('click',e=>{const b=e.target.closest('button[data-del]');if(b&&confirm('Delete this patient from this browser?'))removePatient(b.dataset.del)});
+$('#newBtn').addEventListener('click',()=>{$('#newForm').reset();$('#newDlg').showModal()});
+$('#newClose').addEventListener('click',()=>$('#newDlg').close());
+$('#newFill').addEventListener('click',()=>{for(const [k,v] of Object.entries(EXAMPLE_PATIENT)){const el=$('#newForm').elements[k];if(el)el.value=v}});
+$('#newForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(e.target));d.id='custom'+Date.now().toString(36);
+  if(!d.name.trim()||!d.complaint.trim())return;
+  addPatient(d);savePatients([...savedPatients(),d]);
+  homeTab='mine';$('#newDlg').close();renderRot();
+});
 renderSource();go('rot');engConnect();
 /* a link can open straight onto one patient's waiting room, e.g. ?patient=lena */
 {const wanted=new URLSearchParams(location.search).get('patient');if(PLAYABLE.includes(wanted))openWait(wanted)}

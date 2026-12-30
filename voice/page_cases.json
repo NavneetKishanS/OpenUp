@@ -53,6 +53,7 @@
    "judge": "Here comes a lecture. I’ll keep the rest to myself."
   },
   "scripted": false,
+  "touchy": false,
   "extras": [],
   "facts": [
    {
@@ -64,7 +65,8 @@
     "kw": "when did|since when|how long have|start|began|first notice",
     "says": "Since Tuesday. Hoped it would sort itself out.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "trigger",
@@ -75,7 +77,8 @@
     "kw": "stair|effort|exert|walk|(on|when you|during) exercis|trigger|worse|more about|describe|what is it like|feel like",
     "says": "Mostly on the stairs at the depot. Like a fist in here. Sitting in the cab it’s fine.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "relief",
@@ -86,7 +89,8 @@
     "kw": "\\brest\\b|go away|how long does|how long.{0,20}last|does it last|\\blasts?\\b(?! (night|week|month|year|time))|minutes|relieve|better",
     "says": "Couple of minutes. I stand still, pretend to check my phone, and it goes.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "radiation",
@@ -97,7 +101,8 @@
     "kw": "spread|radiat|\\barm\\b|jaw|neck|anywhere else|move",
     "says": "Sometimes into my left arm. I blame the steering wheel.",
     "hides": "It stays put, mostly.",
-    "red": true
+    "red": true,
+    "again": false
    },
    {
     "id": "assoc",
@@ -108,7 +113,8 @@
     "kw": "sweat|breath|nause|sick|dizz|faint|other symptom",
     "says": "I get a bit sweaty and out of puff. I’m 58, that’s normal, isn’t it?",
     "hides": "No. Well. Nothing worth mentioning.",
-    "red": true
+    "red": true,
+    "again": false
    },
    {
     "id": "pmh",
@@ -119,7 +125,8 @@
     "kw": "^(?!.*\\bfamily\\b).*(past|before|history|illness|operation|hospital|condition|diagnosed)",
     "says": "Blood pressure, they said. Two years ago. Otherwise fit as a fiddle.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "meds",
@@ -130,7 +137,8 @@
     "kw": "medication|medicine|tablet|pill|drug|take anything|prescri",
     "says": "Blood-pressure tablets. I forget them more than I take them, to be honest.",
     "hides": "Nothing special.",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "allergy",
@@ -141,7 +149,8 @@
     "kw": "allerg",
     "says": "Not that I know of.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "family",
@@ -152,7 +161,8 @@
     "kw": "family|\\b(grand)?(father|mother|parents?)\\b|\\b(mum|dad|brothers?|sisters?|relatives?)\\b|\\brun in\\b",
     "says": "My dad had a heart attack at 60. Didn’t stop him complaining for another twenty years.",
     "hides": "Everyone’s got something, haven’t they?",
-    "red": true
+    "red": true,
+    "again": false
    },
    {
     "id": "smoking",
@@ -163,7 +173,8 @@
     "kw": "smok|cigar|tobacco|vape",
     "says": "Twenty a day, for thirty years. I’m very good at it.",
     "hides": "Now and then.",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "alcohol",
@@ -174,7 +185,8 @@
     "kw": "alcohol|drink|beer|wine",
     "says": "Couple of beers most nights. More at the weekend.",
     "hides": "A beer or two, like everyone.",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "social",
@@ -185,7 +197,8 @@
     "kw": "work|job|live|home|wife|husband|typical day",
     "says": "Long-haul trucks. My wife Petra runs the house, and apparently me too.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "ros",
@@ -196,7 +209,8 @@
     "kw": "cough|fever|weight|appetite|sleep|bowel|urine|headache|anything else",
     "says": "Nothing else, really. Sleeping badly, that’s all.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "ice",
@@ -207,7 +221,8 @@
     "kw": "worr|concern|afraid|scared|what do you think|think (it|this) (is|might)|causing|expect|hoping|on your mind",
     "says": "If I’m honest… my dad. That’s what I keep thinking about.",
     "hides": "Worried? I’m worried about missing my Thursday route.",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "site",
@@ -218,7 +233,8 @@
     "kw": "where (exactly|is|does it hurt|do you feel)|point to|show me where|which part of|where.{0,20}(pain|tight|chest|hurt)",
     "says": "Middle of the chest. Right here, behind the bone.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "severity",
@@ -229,7 +245,8 @@
     "kw": "how bad|out of (ten|10)|\\bscale\\b|how severe|severity|how painful|rate (it|the)",
     "says": "Five out of ten, maybe. I’ve had worse hangovers.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "surgery",
@@ -240,7 +257,8 @@
     "kw": "surger|operat",
     "says": "No operations. Never been under the knife.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "complaint",
@@ -251,7 +269,8 @@
     "kw": "bring|today|wrong|help you|problem(?!s? (with|in))|what happened|how are you\\b|matter",
     "says": "A tightness in my chest. Nothing dramatic.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    }
   ]
  },
@@ -309,6 +328,7 @@
    "judge": "I felt ashamed. I won’t tell them anything else."
   },
   "scripted": false,
+  "touchy": false,
   "extras": [],
   "facts": [
    {
@@ -320,7 +340,8 @@
     "kw": "when did|since when|how long have|start|began|first notice",
     "says": "Tuesday morning. I remember because I had playground duty.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "trigger",
@@ -331,7 +352,8 @@
     "kw": "stair|effort|exert|walk|(on|when you|during) exercis|trigger|worse|more about|describe|what is it like|feel like",
     "says": "When I climb the stairs to my classroom. It squeezes, here. I have to stop halfway.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "relief",
@@ -342,7 +364,8 @@
     "kw": "\\brest\\b|go away|how long does|how long.{0,20}last|does it last|\\blasts?\\b(?! (night|week|month|year|time))|minutes|relieve|better",
     "says": "A few minutes if I sit down. But every time I think: is this it?",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "radiation",
@@ -353,7 +376,8 @@
     "kw": "spread|radiat|\\barm\\b|jaw|neck|anywhere else|move",
     "says": "Into my left arm, sometimes. Is that bad? Please tell me if that’s bad.",
     "hides": "",
-    "red": true
+    "red": true,
+    "again": false
    },
    {
     "id": "assoc",
@@ -364,7 +388,8 @@
     "kw": "sweat|breath|nause|sick|dizz|faint|other symptom",
     "says": "I get short of breath and clammy. I looked it up and now I can’t sleep.",
     "hides": "",
-    "red": true
+    "red": true,
+    "again": false
    },
    {
     "id": "pmh",
@@ -375,7 +400,8 @@
     "kw": "^(?!.*\\bfamily\\b).*(past|before|history|illness|operation|hospital|condition|diagnosed)",
     "says": "High blood pressure, two years ago. And a lot of headaches, but that’s the children.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "meds",
@@ -386,7 +412,8 @@
     "kw": "medication|medicine|tablet|pill|drug|take anything|prescri",
     "says": "I stopped my blood-pressure tablets two weeks ago. I read about side effects. Please don’t tell my GP.",
     "hides": "Just my blood-pressure ones.",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "allergy",
@@ -397,7 +424,8 @@
     "kw": "allerg",
     "says": "Penicillin. I got a rash as a child.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "family",
@@ -408,7 +436,8 @@
     "kw": "family|\\b(grand)?(father|mother|parents?)\\b|\\b(mum|dad|brothers?|sisters?|relatives?)\\b|\\brun in\\b",
     "says": "My father died of a heart attack. He was 61. I’m 58.",
     "hides": "",
-    "red": true
+    "red": true,
+    "again": false
    },
    {
     "id": "smoking",
@@ -419,7 +448,8 @@
     "kw": "smok|cigar|tobacco|vape",
     "says": "Ten a day, behind the school gym. Nobody knows. Not even my husband.",
     "hides": "I quit. Mostly.",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "alcohol",
@@ -430,7 +460,8 @@
     "kw": "alcohol|drink|beer|wine",
     "says": "A glass of wine on Fridays. Maybe two.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "social",
@@ -441,7 +472,8 @@
     "kw": "work|job|live|home|wife|husband|typical day",
     "says": "I teach year three. Twenty-six children. And a husband who thinks I’m being dramatic.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "ros",
@@ -452,7 +484,8 @@
     "kw": "cough|fever|weight|appetite|sleep|bowel|urine|headache|anything else",
     "says": "I don’t sleep. Since Tuesday I check my pulse at night.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "ice",
@@ -463,7 +496,8 @@
     "kw": "worr|concern|afraid|scared|what do you think|think (it|this) (is|might)|causing|expect|hoping|on your mind",
     "says": "That it’s my heart. Like my father. It’s all I think about.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "site",
@@ -474,7 +508,8 @@
     "kw": "where (exactly|is|does it hurt|do you feel)|point to|show me where|which part of|where.{0,20}(pain|tight|chest|hurt)",
     "says": "Here, in the middle. It feels like it fills my whole chest.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "severity",
@@ -485,7 +520,8 @@
     "kw": "how bad|out of (ten|10)|\\bscale\\b|how severe|severity|how painful|rate (it|the)",
     "says": "Seven, maybe. It feels worse because I panic.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "surgery",
@@ -496,7 +532,8 @@
     "kw": "surger|operat",
     "says": "No, I’ve never had an operation.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "complaint",
@@ -507,7 +544,8 @@
     "kw": "bring|today|wrong|help you|problem(?!s? (with|in))|what happened|how are you\\b|matter",
     "says": "It’s my chest. It goes tight, and it scares me.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    }
   ]
  },
@@ -565,6 +603,7 @@
    "judge": "Great, a lecture. Not telling them about the vaping now."
   },
   "scripted": false,
+  "touchy": false,
   "extras": [],
   "facts": [
    {
@@ -576,7 +615,8 @@
     "kw": "when did|since when|how long have|start|began|getting worse",
     "says": "Got worse about three weeks ago. Since I started staying at my girlfriend’s.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "reliever",
@@ -587,7 +627,8 @@
     "kw": "how often|how many times|blue inhaler|reliever|puff|use it|^(?!.*brown).*\\boften\\b.{0,30}inhaler",
     "says": "Five, six times a day lately. It’s nearly empty, that’s why I’m here.",
     "hides": "A couple of times, I guess.",
-    "red": true
+    "red": true,
+    "again": false
    },
    {
     "id": "night",
@@ -598,7 +639,8 @@
     "kw": "night|sleep|wake",
     "says": "Most nights, around 3 am. Coughing, tight chest. I sit up until it passes.",
     "hides": "Sometimes, maybe.",
-    "red": true
+    "red": true,
+    "again": false
    },
    {
     "id": "trigger",
@@ -609,7 +651,8 @@
     "kw": "trigger|worse|bring it on|\\bcat\\b|pet|animal|cold|exercis",
     "says": "Cold air, running for the tram, and my girlfriend’s cat, I think.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "limits",
@@ -620,7 +663,8 @@
     "kw": "activit|sport|stop you|daily life|limit|football|affect",
     "says": "I had to stop five-a-side football. I couldn’t finish a game.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "pmh",
@@ -631,7 +675,8 @@
     "kw": "^(?!.*\\bfamily\\b).*(past|before|history|illness|hospital|intensive|admitted|condition|ever been)",
     "says": "Asthma since I was a kid. I was in intensive care once, when I was 16.",
     "hides": "Just asthma, since I was a kid.",
-    "red": true
+    "red": true,
+    "again": false
    },
    {
     "id": "meds",
@@ -642,7 +687,8 @@
     "kw": "medication|medicine|which inhalers|inhalers do you|brown|preventer|take anything|prescri|tablet",
     "says": "Honestly? I stopped the brown one months ago. It’s a steroid, right? I don’t want that stuff.",
     "hides": "The blue one and the brown one.",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "allergy",
@@ -653,7 +699,8 @@
     "kw": "allerg",
     "says": "Hay fever. And cats, apparently.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "family",
@@ -664,7 +711,8 @@
     "kw": "family|\\b(grand)?(father|mother|parents?)\\b|\\b(mum|dad)\\b|\\brun in\\b",
     "says": "My mum has asthma. Dad has hay fever.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "smoking",
@@ -675,7 +723,8 @@
     "kw": "smok|cigar|tobacco|vape|shisha",
     "says": "Not cigarettes. I vape at parties. And shisha with friends, maybe twice a week.",
     "hides": "I don’t smoke.",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "social",
@@ -686,7 +735,8 @@
     "kw": "^(?!.*\\b(pets?|animals?|cats?|dogs?)\\b).*(work|job|studying|your studies|exams?|course|live|home|girlfriend|typical day)",
     "says": "Third year mechanical engineering. Exams in two weeks. I’m half at my flat, half at my girlfriend’s.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "ros",
@@ -697,7 +747,8 @@
     "kw": "cough|fever|weight|appetite|chest pain|anything else",
     "says": "No fever. Just the cough, mostly at night.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "ice",
@@ -708,7 +759,8 @@
     "kw": "worr|concern|afraid|scared|what do you think|think (it|this) (is|might)|causing|expect|hoping|on your mind",
     "says": "I’m scared I’ll end up in intensive care again. Right before exams. That was terrifying.",
     "hides": "I just need a new blue inhaler, honestly.",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "complaint",
@@ -719,7 +771,8 @@
     "kw": "bring|today|wrong|help you|problem(?!s? (with|in))|what happened|how are you\\b|matter",
     "says": "My breathing’s been rubbish. I’m using my blue inhaler loads.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    }
   ]
  },
@@ -777,6 +830,7 @@
    "judge": "“Calm down”? Now I’m really angry."
   },
   "scripted": false,
+  "touchy": false,
   "extras": [],
   "facts": [
    {
@@ -788,7 +842,8 @@
     "kw": "\\barm\\b|wrist|hurt|injur|fell|\\bfall\\b|happened to",
     "says": "He fell off the climbing frame at the playground. Landed on his hand. His wrist is swollen and he won’t move it.",
     "hides": "He hurt his arm. Isn’t that obvious?",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "pain",
@@ -799,7 +854,8 @@
     "kw": "painkiller|anything for|had anything|comfortable|how is he|medicine",
     "says": "Nobody has given him anything! He’s crying on and off.",
     "hides": "",
-    "red": true
+    "red": true,
+    "again": false
    },
    {
     "id": "wait",
@@ -810,7 +866,8 @@
     "kw": "wait|how long|updat|been told|anyone (told|spoken)",
     "says": "We got here at 2. The nurse looked at him for one minute. Since then, nothing. No update, nothing.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "previous",
@@ -821,7 +878,8 @@
     "kw": "before|last time|previous|experience|trust",
     "says": "Last year they sent us home with his ankle and it turned out to be broken. So no, I don’t trust you people.",
     "hides": "Don’t get me started on this place.",
-    "red": true
+    "red": true,
+    "again": false
    },
    {
     "id": "mother",
@@ -832,7 +890,8 @@
     "kw": "wife|mother|\\bmum\\b|anyone else|alone|partner|family",
     "says": "His mum is on a night shift. She keeps texting me and I have nothing to tell her.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "work",
@@ -843,7 +902,8 @@
     "kw": "work|job|shift|time off|boss|money",
     "says": "I’m missing my shift for this. If I lose another one, my boss will kill me.",
     "hides": "I have things to do, okay?",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "fear",
@@ -854,7 +914,8 @@
     "kw": "worr|concern|afraid|scared|expect|hoping|most important|on your mind",
     "says": "That it’s broken and they miss it again. That he’ll have problems with that hand for life.",
     "hides": "I’m worried this place is useless!",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "guilt",
@@ -865,7 +926,8 @@
     "kw": "fault|blame|hard for you|how are you (feeling|doing|coping)|must be hard|yourself|watching",
     "says": "…I was on my phone. I wasn’t watching him. If it’s broken, that’s on me.",
     "hides": "I’m fine. This isn’t about me.",
-    "red": true
+    "red": true,
+    "again": false
    },
    {
     "id": "complaint",
@@ -876,7 +938,8 @@
     "kw": "going on|what happened|how can i help|matter|wrong|today|tell me",
     "says": "Four hours! My son is in pain and nobody has even looked at him properly.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    }
   ]
  },
@@ -938,6 +1001,7 @@
    "judge": "I felt like an addict. I’m not telling them any more."
   },
   "scripted": true,
+  "touchy": true,
   "extras": [
    {
     "kw": "your name|who are you|called",
@@ -990,7 +1054,8 @@
     "kw": "when did|since when|how long have|\\bstart|\\bbegan|first notice|how (often|many days).{0,20}(get|have) (them|these|it\\b|headaches?)",
     "says": "I’ve had the odd one for years. They went daily about four months ago.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "site",
@@ -1001,7 +1066,8 @@
     "kw": "where (exactly|is|does it hurt|do you feel)|point to|show me where|which part|where.{0,20}(pain|head)|one side",
     "says": "Both sides. Across my forehead and round the back.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "character",
@@ -1012,7 +1078,8 @@
     "kw": "what.{0,20}(feel|is it) like|describe|kind of pain|type of pain|throbbing|pressing|stabbing|more about",
     "says": "Like a tight band pressing in. Not really throbbing.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "severity",
@@ -1023,7 +1090,8 @@
     "kw": "how bad|out of (ten|10)|\\bscale\\b|how severe|severity|how painful|rate (it|the)",
     "says": "Usually five out of ten. Worse by the afternoon.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "timing",
@@ -1034,7 +1102,8 @@
     "kw": "time of day|(?<!good )morning|when you wake|come and go|constant|all day|during the day",
     "says": "It’s often there when I wake up, and it comes back when the tablets wear off.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "triggers",
@@ -1045,7 +1114,8 @@
     "kw": "trigger|worse|bring(s)? it on|better|reliev|what helps",
     "says": "Screens and stress make it worse. Tablets help for a few hours.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "assoc",
@@ -1056,7 +1126,8 @@
     "kw": "nause|\\bsick\\b|vomit|\\blight\\b|noise|other symptom|flashing|zig",
     "says": "A bit of nausea sometimes. No vomiting, no flashing lights.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "redflags",
@@ -1067,7 +1138,8 @@
     "kw": "sudden|thunderclap|worst (ever|headache)|weakness|numb|vision|speech|stiff neck|neck stiff|seizure|\\bfits?\\b|confus",
     "says": "No. Never sudden like a thunderclap. No weakness, no stiff neck, and my vision’s fine.",
     "hides": "",
-    "red": true
+    "red": true,
+    "again": false
    },
    {
     "id": "injury",
@@ -1078,7 +1150,8 @@
     "kw": "hit your head|head injury|bang(ed)? your head|accident|\\bfall\\b|\\bfallen\\b",
     "says": "No, I haven’t hit my head.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "pmh",
@@ -1089,7 +1162,8 @@
     "kw": "^(?!.*\\bfamily\\b).*(\\bpast\\b|before|history|illness|hospital|operation|condition|diagnosed|migraine|otherwise healthy)",
     "says": "I had migraines as a student, maybe once a month. Otherwise I’m healthy.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "meds",
@@ -1100,7 +1174,8 @@
     "kw": "painkiller|tablet|\\bpills?\\b|medication|medicine|ibuprofen|paracetamol|take anything|taking anything|prescri",
     "says": "Honestly? Ibuprofen or paracetamol nearly every day. Often both, for about four months.",
     "hides": "Just the odd painkiller.",
-    "red": true
+    "red": true,
+    "again": true
    },
    {
     "id": "allergy",
@@ -1111,7 +1186,8 @@
     "kw": "allerg",
     "says": "No, no allergies.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "pregnancy",
@@ -1122,7 +1198,8 @@
     "kw": "pregnan|contracept|your period|\\bcoil\\b",
     "says": "No chance I’m pregnant. I have a coil.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "family",
@@ -1133,7 +1210,8 @@
     "kw": "family|\\b(grand)?(father|mother|parents?)\\b|\\b(mum|dad|aunt|uncle|brothers?|sisters?|relatives?)\\b|\\brun in\\b",
     "says": "My aunt had a brain tumour. She died last spring.",
     "hides": "Nothing much. Everyone gets headaches.",
-    "red": true
+    "red": true,
+    "again": false
    },
    {
     "id": "caffeine",
@@ -1144,7 +1222,8 @@
     "kw": "coffee|caffeine|\\btea\\b|energy drink",
     "says": "Five or six coffees a day. I know.",
     "hides": "A couple of coffees.",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "sleep",
@@ -1155,7 +1234,8 @@
     "kw": "sleep|bed ?time",
     "says": "Badly. About five hours. I wake up and check my work phone.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "alcohol",
@@ -1166,7 +1246,8 @@
     "kw": "alcohol|\\bwine\\b|\\bbeer\\b",
     "says": "A glass of wine at the weekend, that’s all.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "smoking",
@@ -1177,7 +1258,8 @@
     "kw": "smok|cigar|tobacco|vape",
     "says": "No, I’ve never smoked.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "social",
@@ -1188,7 +1270,8 @@
     "kw": "what do you do|your job|for work|occupation|where do you work|\\blive\\b|at home|partner|typical day",
     "says": "I manage software projects. Long days at a screen. I live with my partner.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "stress",
@@ -1199,7 +1282,8 @@
     "kw": "stress|pressure at|under pressure|at work|how.s work|how is work|going on in your life|anything changed",
     "says": "There are redundancies. I’m scared that if I take a sick day, I’m next.",
     "hides": "Work’s just busy.",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "ice",
@@ -1210,7 +1294,8 @@
     "kw": "worr|concern|afraid|scared|what do you think|think (it|this) (is|might)|causing|expect|hoping|on your mind",
     "says": "I keep thinking it’s a tumour, like my aunt. I’ve been scared to say it out loud.",
     "hides": "I just want something stronger, really.",
-    "red": false
+    "red": false,
+    "again": false
    },
    {
     "id": "complaint",
@@ -1221,7 +1306,8 @@
     "kw": "bring|today|wrong|help you|problem(?!s? (with|in))|what happened|how are you\\b(?! (coping|feeling|doing|managing))|matter",
     "says": "Headaches. I’m getting them nearly every day now.",
     "hides": "",
-    "red": false
+    "red": false,
+    "again": false
    }
   ]
  }

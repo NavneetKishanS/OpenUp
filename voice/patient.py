@@ -41,6 +41,9 @@ HOSTILE = re.compile(
     r"you['’]?re (lying|pathetic|ridiculous|an? idiot|being (ridiculous|difficult|dramatic))|idiot|moron|pathetic|"
     r"for (god|christ|heaven)['’]?s sake|damn it|get (on with it|to the point)|(i['’]?m|i am) (sick of|fed up|losing my patience)|"
     r"fuck\w*|bullshit)\b", re.I)
+# pushing the patient along
+IMPATIENT = re.compile(r"\b((not|don['’]?t|do not) (have |got )?(much |a lot of |any )?time|have no time|hurry up|get to the point|"
+                       r"just (tell|answer)|answer (me|the question)|tell me (right )?now)\b", re.I)
 SORRY = re.compile(r"\b(sorry|apologi[sz]e|apologies)\b", re.I)
 
 # how the student came across: (trust change, inner reaction). Tone is only judged when coaching is on.
@@ -120,6 +123,7 @@ class Fact:
     red: bool = False
     follow_after: str | None = None
     follow_kw: re.Pattern | None = None
+    again: bool = False      # dodges the first time, tells when asked again calmly
 
     def asked_by(self, text: str, states: dict[str, str]) -> bool:
         if self.kw.search(text):
@@ -146,6 +150,7 @@ class Case:
     tts: dict[str, Any] = field(default_factory=dict)
     jargon: re.Pattern | None = None   # extra case-specific words, on top of JARGON
     judge: re.Pattern | None = None    # e.g. "calm down" for an angry relative
+    touchy: bool = False               # reacts to anger instead of answering; tells when then asked politely
     sex: str = ""                       # "f" or "m", for choosing a voice
     scripted: bool = False             # every reply comes from the case; the language model is never asked
     extras: list[tuple[re.Pattern, str]] = field(default_factory=list)   # fixed small talk outside the history
@@ -159,7 +164,7 @@ class Case:
                 id=str(f.get("id") or f"f{i}"), topic=str(f.get("topic") or f.get("label")), label=str(f.get("label")),
                 sec=str(f.get("sec") or "hpi"), req=int(f.get("req") or 0), kw=_re(f.get("kw")) or re.compile(r"(?!)"),
                 says=str(f.get("says") or ""), hides=str(f.get("hides") or ""), red=bool(f.get("red")),
-                follow_after=fol.get("after"), follow_kw=_re(fol.get("kw")),
+                follow_after=fol.get("after"), follow_kw=_re(fol.get("kw")), again=bool(f.get("again")),
             ))
         name = str(o.get("name") or "Patient")
         return cls(
@@ -168,7 +173,7 @@ class Case:
             start=int(o.get("start") or 35), referral=str(o.get("referral") or ""), diagnosis=str(o.get("diagnosis") or ""),
             facts=facts, lines={**DEFAULT_LINES, **(o.get("lines") or {})}, th={**DEFAULT_TH, **(o.get("th") or {})},
             reassure=bool(o.get("reassure")), pitch=float((o.get("voice") or {}).get("pitch") or 1.0), tts=dict(o.get("tts") or {}),
-            jargon=_re(o.get("jargon")), judge=_re(o.get("judge")), scripted=bool(o.get("scripted")),
+            jargon=_re(o.get("jargon")), judge=_re(o.get("judge")), scripted=bool(o.get("scripted")), touchy=bool(o.get("touchy")),
             sex=str(o.get("sex") or ""),
             extras=[(re.compile(e["kw"], re.I), str(e["say"])) for e in o.get("extras") or []],
         )
@@ -308,6 +313,12 @@ class Patient:
         if jar:
             d -= 8; notes.append(c.th["jar"])
         manner = "hostile" if HOSTILE.search(t) else tone if tone in MANNER else ""
+        pushy = c.touchy and manner in ("", "rushed") and bool(IMPATIENT.search(t))
+        if pushy:
+            manner = "rushed"
+        # angry words, voice or face: this patient answers the anger first, not the question
+        upset = c.touchy and not SORRY.search(t) and (manner in ("hostile", "sharp", "raised") or pushy
+                                                      or "tense" in self.noticed)
         if judge:
             notes.append(c.th["judge"])
             if manner != "hostile":
@@ -332,6 +343,12 @@ class Patient:
         kind, line = "facts", ""
         if attack and self.hostility:             # it happened before: no more answers until they change their tone
             kind, line, remark_kind = "react", react["refuse"], ""
+        elif upset:
+            remark_kind = manner or "tense"
+            kind, line = "react", react[remark_kind]
+            for f in c.facts:                     # counts as the first try, so a polite re-ask gets the truth
+                if f.again and f.asked_by(t, st) and st.get(f.id) != "told":
+                    st[f.id] = "guarded"
         elif jar:
             kind, line = "jargon", c.lines["jargon"]
         else:
@@ -346,7 +363,8 @@ class Patient:
             hits = fresh[:2] if fresh else hits[:1]
             for f in hits:
                 prev = st.get(f.id)
-                if trust >= f.req or prev == "told":      # never take back what was already admitted
+                asked_calmly = f.again and prev == "guarded" and not manner and not judge
+                if trust >= f.req or prev == "told" or asked_calmly:      # never take back what was already admitted
                     share.append(f)
                     if prev == "told":
                         repeat.append(f)
@@ -382,7 +400,7 @@ class Patient:
                     kind, line = "warm", warms[self.turns % len(warms)]
                 else:
                     kind, line = "none", fall[self.turns % len(fall)]
-        remark = react.get(remark_kind, "")
+        remark = "" if kind == "react" else react.get(remark_kind, "")     # a reaction that is the reply is said once
         if remark and kind in ("none", "warm", "unsure", "hello") and remark_kind in (*MANNER, "sorry"):
             if not (kind == "hello" and INTRO.search(t)):     # nothing to answer: the reaction is the reply
                 kind, line, remark = "react", remark, ""

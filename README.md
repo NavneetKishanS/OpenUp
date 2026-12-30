@@ -4,11 +4,16 @@
 
 Built at hackaTUM 2026 for the Avelios challenge *VIP: Virtual Interview Patient*.
 
+**Project page:** https://openup-virtual-patient.vercel.app
+
 > [!IMPORTANT]
 > OpenUp is a hackathon prototype for practice only. It is not a medical device, gives no medical advice, and its cases have not been reviewed by a clinician.
 
+![Home screen: Every patient has a secret. Earn it.](docs/screenshots/rotations.jpg)
+
 ## Contents
 
+- [Screenshots](#screenshots)
 - [Features](#features)
 - [Quick start](#quick-start)
 - [Cloud voices and replies](#cloud-voices-and-replies-optional)
@@ -26,17 +31,37 @@ Built at hackaTUM 2026 for the Avelios challenge *VIP: Virtual Interview Patient
 - [Troubleshooting](#troubleshooting)
 - [Third-party components](#third-party-components)
 
+## Screenshots
+
+| | |
+|---|---|
+| <img src="docs/screenshots/consultation.jpg" alt="Lena in the consultation"><br>**Consultation.** Trust earned, Lena admits how many painkillers she takes. | <img src="docs/screenshots/reaction.jpg" alt="Lena reacting to a sharp tone"><br>**Bedside manner.** The student sounds sharp; Lena says so and the coach gives a hint. |
+| <img src="docs/screenshots/waiting-room.jpg" alt="Waiting room"><br>**Waiting room.** Referral note, practice or OSCE mode, opt-in coaching. | <img src="docs/screenshots/marco.jpg" alt="Marco Rossi, angry"><br>**A different personality.** Marco, after a four-hour wait. |
+| <img src="docs/screenshots/handover.jpg" alt="Handover to the attending"><br>**Handover.** Order next steps and present to Dr. Haddad. | <img src="docs/screenshots/debrief.jpg" alt="Debrief scores and mark sheet"><br>**Debrief.** Scores and an OSCE mark sheet with evidence. |
+
+**Patient builder.** Write your own case in the browser.
+
+![Form for creating a new patient](docs/screenshots/patient-builder.jpg)
+
+**What the conversation established, and how the student came across**
+
+![History table and bedside manner feedback](docs/screenshots/debrief-manner.jpg)
+
+Taken with typed questions and a silent test engine; the sharp tone was simulated.
+
 ## Features
 
 | Area | What it does |
 |---|---|
-| **Spoken consultation** | Talk in English; the patient replies in a synthetic voice. With a headset you can interrupt them. |
+| **Spoken consultation** | Talk in English; the patient replies in a synthetic voice. Cut in with `Space`, or just talk over them with a headset. |
 | **Selective disclosure** | Facts are revealed only when asked about. Sensitive ones also need trust. |
 | **Personality** | Five patients with distinct manner, voice and reactions. Two share the same presenting illness. |
 | **Emotion** | Pitch, pace and loudness of the voice follow the situation; the 3D face shows expressions and gaze. |
+| **Grounded answers** | Medical statements come from the case file; unsupported ones from the language model are filtered. |
 | **Video-call screen** | Mic, camera, pause, chat, notes and hand-over controls. |
 | **Bedside manner coaching** | Opt-in. The patient notices frowning, looking away, a raised or angry-sounding voice, and says so; it appears in the debrief. |
-| **Debrief** | Mark sheet with evidence, red flags, trust over the consultation, and the patient's point of view. |
+| **Debrief** | Mark sheet with evidence, red flags, how you came across, and the patient's point of view. |
+| **Patient builder** | Teachers or students write their own fictional patient in the browser, including answers held back at first. |
 | **History extraction** | What was established, grouped by section, in the patient's words. Copy as JSON. |
 
 ## Quick start
@@ -123,7 +148,7 @@ cd voice
 
 ## Using the app
 
-1. Pick a patient under **Your rotations**, then **Go to the waiting room**.
+1. Choose a category under **Your rotations** and open a patient's door to enter the waiting room. `/?patient=lena` goes straight there.
 2. Check that the waiting room says the voice engine is connected, and call the patient in.
 3. Introduce yourself, then take the history by voice or by typing.
 4. To cut the patient off, press **Interrupt** (key `Space`) and then speak, for example "that's okay, but when did it start?". With a headset you can simply talk over them.
@@ -243,6 +268,18 @@ The case file is the only source of medical statements.
 
 The check is a word list, so it limits invented claims but cannot guarantee none. The cases themselves still need review by a clinician.
 
+### Manner
+
+Rude words always count. With coaching on, the engine also compares loudness, pitch and pace with the student's own usual voice, and the page reports camera cues.
+
+1. The patient mentions it in their own words before answering, and trusts the student less.
+2. Aggression a second time: they stop answering.
+3. An apology resets this.
+
+Lena is touchier: an angry voice, face or phrase, or being rushed, gets only her reaction. Asked again politely, she answers.
+
+Rude words count in the mark sheet. Tone and camera cues appear in the feedback and affect trust and the patient's rating only. Two or three ordinary sentences are needed before tone is judged. Tone detection has only been tested with synthetic voices.
+
 ### Reply modes
 
 | `--mode` | Fact answers | Everything else | Use it when |
@@ -272,7 +309,9 @@ In every mode, introductions and purely guarded answers use the case's own words
 | Marco Rossi, 41 | Angry relative of an injured child | Angry, frightened underneath | 9 | 12 |
 | Lena Hoffmann, 34 | Daily headaches (scripted demo) | Composed, hides how many painkillers she takes | 22 | 30 |
 
-Cases are defined in `nextpatient-mock.html`. When a consultation starts, the page sends the whole case to the engine. A fact looks like this:
+**Your own patients.** Select **Create a new patient** on the home screen, fill in the form and save; **Fill with an example** shows how. An answer with a "Says at first instead" version is held back until the student is trusted or asks again calmly. Custom patients are stored in that browser only (`localStorage`), are not reviewed by anyone, and can be deleted from **My patients**. Use fictional people.
+
+The built-in cases are defined in `nextpatient-mock.html`. When a consultation starts, the page sends the whole case to the engine. A fact looks like this:
 
 ```json
 {
@@ -335,6 +374,7 @@ WebSocket at `/ws`, JSON messages with a `type` field.
 | | `start` | `case` |
 | | `text` | `text` (typed question) |
 | | `interrupt` | |
+| | `coach` | `on` (the student agreed to tone sensing) |
 | | `mute`, `pause` | `on` |
 | | `cue` | `kind` (visible behaviour) |
 | | `end` | |
@@ -342,7 +382,7 @@ WebSocket at `/ws`, JSON messages with a `type` field.
 | | `session` | `case` |
 | | `status` | `s`: listening, hearing, thinking or speaking |
 | | `user` | `text` (what was heard) |
-| | `state` | `trust`, `mood`, `st`, `delta`, `revealed`, `notes` |
+| | `state` | `trust`, `mood`, `st`, `delta`, `revealed`, `notes`, `manner` |
 | | `say` | `text`, one sentence as it starts playing |
 | | `done` | `text`, `interrupted`, `notes` |
 | | `trust` | `trust` |
@@ -357,7 +397,11 @@ WebSocket at `/ws`, JSON messages with a `type` field.
 ├── nextpatient-mock.html    Web app: UI, cases, 3D face, coaching, debrief
 ├── vip-mockup.html          iPad mockup with a scripted patient and clinic scene
 ├── DELIVERABLES.md          Status against the challenge brief
+├── openup-pitch.html        Pitch page with a link to the running demo
+├── openup-presentation.html Slide presentation
+├── website/                 Project page, deployed on Vercel
 ├── docs/datasets.md         Open dialogue datasets, licences, and how we use them
+├── docs/screenshots/        Images used in this README
 └── voice/
     ├── main.py              Audio loop, speech, model streaming, WebSocket, CLI
     ├── patient.py           Disclosure gate, trust model, prompts
@@ -437,7 +481,7 @@ Voice models download on first start. The page loads its 3D, face and font libra
 - Audio devices are chosen when the engine starts.
 - With the engine running, patient-initiated interruptions and the Claude patient are off.
 - Feedback and history extraction are rule-based.
-- There is no tool for teachers to create cases yet.
+- The patient builder covers one history per form and stores it in one browser; cases can't be shared or exported yet.
 - Consultations longer than a few minutes have not been tested by voice.
 
 ## Troubleshooting
@@ -455,6 +499,6 @@ Voice models download on first start. The page loads its 3D, face and font libra
 
 ## Third-party components
 
-[Silero VAD](https://github.com/snakers4/silero-vad), [faster-whisper](https://github.com/SYSTRAN/faster-whisper), [Piper](https://github.com/OHF-Voice/piper1-gpl), [Ollama](https://ollama.com), [Gemma 3](https://ai.google.dev/gemma), the [OpenAI](https://openai.com) and [ElevenLabs](https://elevenlabs.io) APIs (optional), [TalkingHead](https://github.com/met4citizen/TalkingHead), [three.js](https://threejs.org), [face-api](https://github.com/vladmandic/face-api) and IBM Plex Sans.
+[Silero VAD](https://github.com/snakers4/silero-vad), [faster-whisper](https://github.com/SYSTRAN/faster-whisper), [Piper](https://github.com/OHF-Voice/piper1-gpl), [Ollama](https://ollama.com), [Gemma 3](https://ai.google.dev/gemma), the [OpenAI](https://openai.com) and [ElevenLabs](https://elevenlabs.io) APIs (optional), [TalkingHead](https://github.com/met4citizen/TalkingHead), [three.js](https://threejs.org), [face-api](https://github.com/vladmandic/face-api), Instrument Sans and Instrument Serif.
 
 Each has its own licence; check them before reuse. In particular, **the 3D avatars are free for non-commercial use only**. Investigation results and linked patient records shown in the app are illustrative samples. This repository does not yet include a licence of its own.

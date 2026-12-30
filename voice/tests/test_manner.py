@@ -25,7 +25,7 @@ def say(p, text, how=""):
 class Manner(unittest.TestCase):
     def test_every_patient_has_their_own_reaction(self):
         for how in ("sharp", "raised"):
-            replies = [say(Patient(c), "When did it start?", how).remark for c in CASES.values()]
+            replies = [(t.remark or t.line) for t in (say(Patient(c), "When did it start?", how) for c in CASES.values())]
             self.assertEqual(len(set(replies)), len(CASES), replies)
 
     def test_angry_tone_lowers_trust_and_is_mentioned_before_the_answer(self):
@@ -53,6 +53,26 @@ class Manner(unittest.TestCase):
         self.assertIn("Thank you for saying that", sorry.scripted)
         self.assertEqual(p.hostility, 0)
         self.assertEqual([f.id for f in say(p, "Where is the pain?").share], ["site"])
+
+    def test_lena_tells_about_painkillers_when_asked_again_calmly(self):
+        p = Patient(CASES["lena"])
+        self.assertEqual([f.id for f in say(p, "What painkillers are you using?").hold], ["meds"])
+        self.assertEqual(say(p, "Just answer me, which painkillers?").share, [])      # rude: still not
+        say(p, "I'm sorry about that.")
+        self.assertEqual([f.id for f in say(p, "Can you name the painkillers maybe?").share], ["meds"])
+
+    def test_lena_reacts_to_anger_first_and_answers_when_asked_politely(self):
+        for how, text, face in (("sharp", "What painkillers are you using?", False), ("raised", "Which painkillers?", False),
+                                ("", "What painkillers are you taking? We have not much time.", False),
+                                ("", "What painkillers are you using?", True)):
+            p = Patient(CASES["lena"])
+            if face:
+                p.cue("tense")
+            angry = say(p, text, how)
+            self.assertEqual((angry.kind, angry.share, angry.hold), ("react", [], []), text)
+            self.assertEqual((angry.remark, angry.scripted), ("", angry.line), text)
+            calm = say(p, "Sorry about that. Can you tell me what painkillers you take?")
+            self.assertEqual([f.id for f in calm.share], ["meds"], text)
 
     def test_looking_away_is_mentioned_once_in_a_while(self):
         p = Patient(CASES["marco"])
