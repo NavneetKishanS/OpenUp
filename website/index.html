@@ -276,21 +276,6 @@ section{position:relative}
 .chain.in i{opacity:1;transform:none}
 
 /* ---------- team ---------- */
-.team{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:64px}
-@media (min-width:761px){.team .person:nth-child(1){order:2}.team .person:nth-child(2){order:1}.team .person:nth-child(3){order:3}}
-@media (max-width:760px){.team{grid-template-columns:1fr;max-width:380px;margin-left:auto;margin-right:auto}}
-.person{text-align:center;padding:8px 0}
-.person .ph{width:min(240px,72%);aspect-ratio:1;margin:0 auto;border-radius:50%;overflow:hidden;background:#111;border:1px solid var(--line-strong);box-shadow:0 0 0 6px rgba(255,255,255,.03);transition:box-shadow .6s var(--ease),border-color .6s var(--ease)}
-.person img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:transform 1.2s var(--ease)}
-.person:hover .ph{border-color:rgba(91,155,255,.6);box-shadow:0 0 0 6px rgba(91,155,255,.12),0 20px 60px -20px rgba(91,155,255,.35)}
-.person:hover img{transform:scale(1.06)}
-.person .nm{padding:22px 12px 0}
-.person .nm b{display:block;font-size:20px;font-weight:600;letter-spacing:-.02em}
-.person .nm span{font-size:14px;color:var(--dim)}
-.person a{display:block;color:inherit;text-decoration:none;border-radius:20px}
-.person a:focus-visible{outline:2px solid var(--link);outline-offset:6px}
-.person .nm .in-link{display:inline-flex;align-items:center;gap:6px;margin-top:6px;transition:color .3s var(--ease)}
-.person:hover .nm .in-link,.person a:focus-visible .in-link{color:var(--link)}
 
 /* ---------- links + footer ---------- */
 .links{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
@@ -339,6 +324,24 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 pre{margin-top:18px;background:#0a0a0b;border:1px solid var(--line-strong);border-radius:14px;padding:18px 20px;overflow-x:auto;font:13px/1.7 ui-monospace,"SF Mono",Menlo,monospace;color:var(--muted)}
 .links.two{grid-template-columns:1fr 1fr}
 @media (max-width:860px){.links.two{grid-template-columns:1fr}}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:56px;list-style:none;padding:0}
+@media (max-width:1000px){.team{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.team{grid-template-columns:1fr}}
+.person{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px 24px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.person .photo{width:112px;height:112px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:34px;font-weight:600;letter-spacing:-.02em}
+.person .photo img{width:100%;height:100%;object-fit:cover}
+.person h3{font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.25;margin-top:20px}
+.person .who{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px;margin-top:8px}
+.person .who a{display:inline-flex;align-items:center;gap:5px;min-height:44px;color:var(--link);font-size:15px}
+.person .who a:hover{text-decoration:underline}
+.person .who svg{width:13px;height:13px}
+.person p{color:var(--muted);font-size:15px;margin-top:8px}
+.person.anon{border-style:dashed;background:none}
+.person.anon .photo{background:var(--surface-2);color:var(--dim)}
+.person.anon .photo svg{width:44px;height:44px}
+.person.anon h3{color:var(--muted)}
 </style>
 </head>
 <body class="no-js">
@@ -359,6 +362,7 @@ pre{margin-top:18px;background:#0a0a0b;border:1px solid var(--line-strong);borde
       <li><a href="#manner">Manner</a></li>
       <li><a href="#feedback">Feedback</a></li>
       <li><a href="#architecture">Architecture</a></li>
+      <li><a href="#team">Team</a></li>
     </ul>
     <div class="nav-cta">
       <a class="pill sm ghost" href="https://github.com/NavneetKishanS/OpenUp" target="_blank" rel="noopener">GitHub</a>
@@ -584,6 +588,25 @@ cd voice
         </ul>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="block sep" id="team">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow reveal">Team</p>
+      <h2 class="h-l reveal" style="--d:.08s">Built by four.</h2>
+    </div>
+    <!-- Add a photo, name or link only once that person has agreed to it.
+         Photo: put a square image in assets/team/ and replace the initials inside .photo with
+         <img src="assets/team/name.webp" width="224" height="224" alt="Portrait of Name">
+         For an unnamed card, copy one of the first two cards and drop the "anon" class. -->
+    <ul class="team">
+      <li class="person reveal"><div class="photo" aria-hidden="true">NS</div><h3>Navneet Kishan Srinivasan</h3><div class="who"><a href="https://navneetkishan.me" target="_blank" rel="noopener" aria-label="Navneet Kishan Srinivasan: Portfolio">Portfolio <svg aria-hidden="true"><use href="#i-ext"/></svg></a><a href="https://www.linkedin.com/in/navneet-kishan-s/" target="_blank" rel="noopener" aria-label="Navneet Kishan Srinivasan: LinkedIn">LinkedIn <svg aria-hidden="true"><use href="#i-ext"/></svg></a></div></li>
+      <li class="person reveal" style="--d:.08s"><div class="photo" aria-hidden="true">TH</div><h3>Taimoor Hussain</h3><div class="who"><a href="https://taimxxr.com" target="_blank" rel="noopener" aria-label="Taimoor Hussain: Portfolio">Portfolio <svg aria-hidden="true"><use href="#i-ext"/></svg></a></div></li>
+      <li class="person anon reveal" style="--d:.16s"><div class="photo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg></div><h3>Team member</h3><p>Name to follow</p></li>
+      <li class="person anon reveal" style="--d:.24s"><div class="photo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg></div><h3>Team member</h3><p>Name to follow</p></li>
+    </ul>
   </div>
 </section>
 
