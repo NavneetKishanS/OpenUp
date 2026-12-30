@@ -361,7 +361,7 @@ pre{margin-top:18px;background:#0a0a0b;border:1px solid var(--line-strong);borde
       <li><a href="#architecture">Architecture</a></li>
     </ul>
     <div class="nav-cta">
-      <a class="pill sm ghost" href="https://github.com/thienthu149/OpenUp" target="_blank" rel="noopener">GitHub</a>
+      <a class="pill sm ghost" href="https://github.com/NavneetKishanS/OpenUp" target="_blank" rel="noopener">GitHub</a>
       <a class="pill sm primary" href="#run">Run it</a>
     </div>
   </div>
@@ -377,7 +377,7 @@ pre{margin-top:18px;background:#0a0a0b;border:1px solid var(--line-strong);borde
     <p class="lead reveal" style="--d:.4s">A virtual patient you talk to out loud, for practising history-taking.</p>
     <div class="ctas reveal" style="--d:.55s">
       <a class="pill primary" href="#how">See how it works</a>
-      <a class="pill ghost" href="https://github.com/thienthu149/OpenUp" target="_blank" rel="noopener">View on GitHub <svg aria-hidden="true" width="16" height="16"><use href="#i-ext"/></svg></a>
+      <a class="pill ghost" href="https://github.com/NavneetKishanS/OpenUp" target="_blank" rel="noopener">View on GitHub <svg aria-hidden="true" width="16" height="16"><use href="#i-ext"/></svg></a>
     </div>
     <p class="meta reveal" style="--d:.7s">Built at hackaTUM, November 2026 · Hackathon prototype</p>
   </div>
@@ -437,7 +437,7 @@ pre{margin-top:18px;background:#0a0a0b;border:1px solid var(--line-strong);borde
     </div>
     <div class="cards c5" style="margin-top:56px"><div class="card reveal" style="--d:0.00s"><span class="n">Chest pain</span><h3>Klaus, 58</h3><p>Dry humour. Plays everything down.</p></div><div class="card reveal" style="--d:0.06s"><span class="n">Chest pain</span><h3>Ingrid, 58</h3><p>Anxious. Hides what shames her.</p></div><div class="card reveal" style="--d:0.12s"><span class="n">Asthma</span><h3>Jonas, 24</h3><p>In a hurry. Defensive about steroids.</p></div><div class="card reveal" style="--d:0.18s"><span class="n">Angry relative</span><h3>Marco, 41</h3><p>Shouting. Frightened underneath.</p></div><div class="card reveal" style="--d:0.24s"><span class="n">Headache</span><h3>Lena, 34</h3><p>Brisk. Hides her painkiller use.</p></div></div>
     <div class="shots">
-      <div class="screen zoom"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>openup · rotations</span></div><img src="assets/rotations.webp" width="1600" height="965" loading="lazy" alt="Home screen with the next patient and wards"></div>
+      <div class="screen zoom"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>openup · rotations</span></div><img src="assets/rotations.webp" width="1600" height="965" loading="lazy" alt="Home screen with patients grouped by category and a button to create a new one"></div>
       <div class="screen zoom"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>openup · difficult conversation</span></div><img src="assets/marco.webp" width="1600" height="965" loading="lazy" alt="Marco, an angry father, at the start of a consultation"></div>
     </div>
   </div>
@@ -545,7 +545,7 @@ pre{margin-top:18px;background:#0a0a0b;border:1px solid var(--line-strong);borde
     <div class="diagram reveal" id="run">
       <h3>Run it</h3>
       <p>It runs on your own computer, not on this website. Needs Python 3.10 to 3.12 and Ollama. Full steps, including Windows, are in the README.</p>
-      <pre><code>git clone -b demo-ready https://github.com/thienthu149/OpenUp
+      <pre><code>git clone https://github.com/NavneetKishanS/OpenUp
 cd OpenUp
 ollama pull gemma3:4b
 python3 -m venv ~/.venvs/openup
@@ -570,13 +570,14 @@ cd voice
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Five patients, one fully scripted</li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>About 1 s to reply with local voices</li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Mark sheet and history extraction</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>A form for writing your own patients</li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>75+ automated tests</li>
         </ul>
       </div>
       <div class="card next reveal" style="--d:.12s"><h3>Next</h3>
         <ul>
           <li><svg aria-hidden="true"><use href="#i-circle"/></svg>Review of the cases by clinicians</li>
-          <li><svg aria-hidden="true"><use href="#i-circle"/></svg>A case builder for teachers</li>
+          <li><svg aria-hidden="true"><use href="#i-circle"/></svg>Sharing custom patients between teachers and students</li>
           <li><svg aria-hidden="true"><use href="#i-circle"/></svg>Tone detection tested with real speakers</li>
           <li><svg aria-hidden="true"><use href="#i-circle"/></svg>Echo cancellation for open speakers</li>
           <li><svg aria-hidden="true"><use href="#i-circle"/></svg>Legal assessment of emotion sensing</li>
@@ -592,8 +593,8 @@ cd voice
     <p class="h-xl green reveal blur" style="--d:.2s">They open up.</p>
     <p class="lead reveal" style="--d:.35s;margin-top:40px"><strong>OpenUp.</strong> Every patient has a secret. Earn it.</p>
     <div class="links two" style="text-align:left">
-      <a class="lk reveal" href="https://github.com/thienthu149/OpenUp" target="_blank" rel="noopener"><div><div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg></div><b>Source code</b></div><span>github.com/thienthu149/OpenUp <svg aria-hidden="true"><use href="#i-ext"/></svg></span></a>
-      <a class="lk reveal" style="--d:.08s" href="https://github.com/thienthu149/OpenUp#readme" target="_blank" rel="noopener"><div><div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></div><b>Documentation</b></div><span>Setup, architecture and limits <svg aria-hidden="true"><use href="#i-ext"/></svg></span></a>
+      <a class="lk reveal" href="https://github.com/NavneetKishanS/OpenUp" target="_blank" rel="noopener"><div><div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg></div><b>Source code</b></div><span>github.com/NavneetKishanS/OpenUp <svg aria-hidden="true"><use href="#i-ext"/></svg></span></a>
+      <a class="lk reveal" style="--d:.08s" href="https://github.com/NavneetKishanS/OpenUp#readme" target="_blank" rel="noopener"><div><div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></div><b>Documentation</b></div><span>Setup, architecture and limits <svg aria-hidden="true"><use href="#i-ext"/></svg></span></a>
     </div>
   </div>
 </section>
