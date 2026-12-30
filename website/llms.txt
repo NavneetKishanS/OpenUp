@@ -1,0 +1,45 @@
+# OpenUp
+
+> OpenUp is a voice AI virtual patient for OSCE history-taking practice. A rule-based disclosure gate controls the LLM, so clinical facts stay consistent.
+
+OpenUp was built at hackaTUM 2026 in Munich for the Avelios challenge "Virtual Interview Patient". It is a hackathon prototype for formative practice. It is not a medical device, and its fictional cases have not been reviewed by a clinician.
+
+## Key facts
+
+- Median response time: about 1 second from end of speech to first audio (MacBook Pro M5 Pro, local voices)
+- 81 clinical facts in five cases, 25 of them gated by trust
+- 92 of 100 scripted test turns answered without a language model call (hybrid mode)
+- 77 automated tests
+- Stack: Python asyncio, WebSocket, Silero VAD, faster-whisper, Ollama (Gemma 3 4B) or OpenAI, Piper or ElevenLabs, three.js
+
+## Links
+
+- [Project page](https://openup-virtual-patient.vercel.app/)
+- [Source code and documentation](https://github.com/NavneetKishanS/OpenUp)
+- [Live demo video, 3:50](https://youtu.be/6J6e8Uqw12w)
+
+## FAQ
+
+### What is OpenUp?
+
+OpenUp is a voice-based AI virtual patient for medical students. Students take a clinical history out loud, and the patient answers in a synthetic voice, reacts to how it is treated, and reveals sensitive information only after trust is built. It was built at hackaTUM 2026 in Munich for the Avelios challenge “Virtual Interview Patient”.
+
+### How does it help with OSCE preparation?
+
+Each case runs like a history-taking station in an Objective Structured Clinical Examination (OSCE): a door note, a consultation, a handover to an attending and a structured mark sheet. The sheet covers the opening, the presenting complaint using SOCRATES, background history, ideas, concerns and expectations (ICE), communication and management. It is for formative practice, not a validated assessment.
+
+### How is it different from giving ChatGPT a patient role?
+
+A prompt alone can leak facts early, contradict itself or invent symptoms. In OpenUp, a deterministic disclosure gate decides what the patient may say on each turn, based on the question and a trust score. In the recommended hybrid mode, clinical facts are spoken in the case file’s own words, and the language model only phrases what the case does not cover.
+
+### How are hallucinations controlled?
+
+Medical questions the case cannot answer get a fixed “I’m not sure” reply without calling the model. Model-written sentences are checked before speech, and those naming a symptom, medicine, number or time the case does not support are dropped. The check is lexicon-based, so it reduces invented claims but cannot guarantee none.
+
+### Does it run offline, and where does the data go?
+
+Without API keys, speech recognition, the language model and speech synthesis run on the user’s computer; the page still loads its 3D avatar and fonts from the internet. With keys, transcribed text goes to OpenAI and the patient’s lines go to ElevenLabs. Audio is not sent to either.
+
+### Is OpenUp a medical device or clinically validated?
+
+No. It is a hackathon prototype for practice. The patients are fictional, the cases have not been reviewed by a clinician, and it gives no medical advice.

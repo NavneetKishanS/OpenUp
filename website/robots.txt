@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://openup-virtual-patient.vercel.app/sitemap.xml
