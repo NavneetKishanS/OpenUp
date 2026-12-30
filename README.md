@@ -4,7 +4,8 @@
 
 Built at hackaTUM 2026 for the Avelios challenge *VIP: Virtual Interview Patient*.
 
-**Project page:** https://openup-virtual-patient.vercel.app
+**Project page:** https://openup-virtual-patient.vercel.app  
+**Demo video (3 min 50 s):** https://youtu.be/6J6e8Uqw12w
 
 > [!IMPORTANT]
 > OpenUp is a hackathon prototype for practice only. It is not a medical device, gives no medical advice, and its cases have not been reviewed by a clinician.
