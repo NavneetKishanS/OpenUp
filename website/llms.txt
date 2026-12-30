@@ -9,6 +9,8 @@ OpenUp was built at hackaTUM 2026 in Munich for the Avelios challenge "Virtual I
 - Median response time: about 1 second from end of speech to first audio (MacBook Pro M5 Pro, local voices)
 - 81 clinical facts in five cases, 25 of them gated by trust
 - 77 automated tests
+- Cases are fictional and written for the project; three are laid out like a Synthea patient record (illustrative samples, not Synthea output)
+- Patient builder: users can write their own cases in the browser
 - Stack: Python asyncio, WebSocket, Silero VAD, faster-whisper, Ollama (Gemma 3 4B) or OpenAI, Piper or ElevenLabs, three.js
 
 ## Links
@@ -38,6 +40,10 @@ Medical questions the case cannot answer get a fixed “I’m not sure” reply 
 ### Does it run offline, and where does the data go?
 
 Without API keys, speech recognition, the language model and speech synthesis run on the user’s computer; the page still loads its 3D avatar and fonts from the internet. With keys, transcribed text goes to OpenAI and the patient’s lines go to ElevenLabs. Audio is not sent to either.
+
+### What data is it based on?
+
+The five cases are fictional and written for the project as structured files of facts. Three of them, two chest pain cases and an asthma case, are laid out like a Synthea patient record, with conditions, medications and observations. Those records are illustrative samples, not output from the Synthea dataset, and no model was trained on patient data.
 
 ### Is OpenUp a medical device or clinically validated?
 
