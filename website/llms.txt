@@ -1,6 +1,6 @@
 # OpenUp
 
-> OpenUp is a voice AI virtual patient for OSCE history-taking practice. A rule-based disclosure gate controls the LLM, so clinical facts stay consistent.
+> OpenUp is a voice AI virtual patient for OSCE history-taking practice in medical education. A rule-based disclosure gate controls the LLM, so clinical facts stay consistent.
 
 OpenUp was built at hackaTUM 2026 in Munich for the Avelios challenge "Virtual Interview Patient". It is a hackathon prototype for formative practice. It is not a medical device, and its fictional cases have not been reviewed by a clinician.
 
@@ -16,10 +16,15 @@ OpenUp was built at hackaTUM 2026 in Munich for the Avelios challenge "Virtual I
 ## Links
 
 - [Project page](https://openup-virtual-patient.vercel.app/)
+- [Playable demo: question Lena, a virtual patient, in the browser](https://openup-virtual-patient.vercel.app/#try)
 - [Source code and documentation](https://github.com/NavneetKishanS/OpenUp)
 - [Live demo video, 3:50](https://youtu.be/6J6e8Uqw12w)
 
 ## FAQ
+
+### What is a virtual patient?
+
+A virtual patient is a computer simulation of a patient, used in medical education to practise skills such as history-taking and clinical communication. OpenUp is a virtual patient you speak to: it listens, answers aloud and decides what to share based on how it is asked.
 
 ### What is OpenUp?
 
@@ -28,6 +33,10 @@ OpenUp is a voice-based AI virtual patient for medical students. Students take a
 ### How does it help with OSCE preparation?
 
 Each case runs like a history-taking station in an Objective Structured Clinical Examination (OSCE): a door note, a consultation, a handover to an attending and a structured mark sheet. The sheet covers the opening, the presenting complaint using SOCRATES, background history, ideas, concerns and expectations (ICE), communication and management. It is for formative practice, not a validated assessment.
+
+### Does it replace a standardised patient?
+
+No. A standardised patient, also called a simulated patient, is a trained person who plays a case, and OpenUp does not replace that. It is meant for extra practice between sessions, when no actor or study partner is available.
 
 ### How is it different from giving ChatGPT a patient role?
 
